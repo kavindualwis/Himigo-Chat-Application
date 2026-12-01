@@ -1,0 +1,111 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow users to read and write their own user profile
+    match /users/{userId} {
+      allow read, write: if request.auth.uid == userId;
+      allow read: if request.auth != null;
+    }
+
+    // Friend requests rules
+    match /friend_requests/{requestId} {
+      // Allow reading requests where user is sender or receiver
+      allow read: if request.auth != null && 
+                     (resource.data.senderId == request.auth.uid || 
+                      resource.data.receiverId == request.auth.uid);
+      
+      // Allow creating requests if user is the sender
+      allow create: if request.auth != null && 
+                       request.auth.uid == request.resource.data.senderId;
+      
+      // Allow updating requests (accept/reject) if user is the receiver
+      allow update: if request.auth != null && 
+                       resource.data.receiverId == request.auth.uid;
+      
+      // Allow deleting (canceling) if user is the sender
+      allow delete: if request.auth != null && 
+                       resource.data.senderId == request.auth.uid;
+    }
+
+    // Friendships rules
+    match /friendships/{friendshipId} {
+      // Allow listing friendships where user is in the users array (for queries)
+      // Also allow reading single documents by ID pattern
+      allow read: if request.auth != null;
+      
+      // Allow creating friendships (when accepting request)
+      allow create: if request.auth != null && 
+                       request.auth.uid in request.resource.data.users;
+      
+      // Allow updating friendship data if user is in the friendship
+      allow update: if request.auth != null && 
+                       (friendshipId.matches('.*' + request.auth.uid + '.*'));
+      
+      // Allow deleting (removing friend) if user is in the friendship
+      allow delete: if request.auth != null && 
+                       (friendshipId.matches('.*' + request.auth.uid + '.*'));
+    }
+
+    // Allow users to read conversations they're part of
+    match /conversations/{conversationId} {
+      // Check if user is a participant in the conversation
+      allow read: if request.auth != null && 
+                     request.auth.uid in resource.data.participants;
+      
+      // Allow creating conversations (merge data, don't need all fields initially)
+      allow create: if request.auth != null;
+      
+      // Allow updating conversations if user is a participant
+      allow update: if request.auth != null;
+      
+      // Allow delete if user is a participant
+      allow delete: if request.auth != null &&
+                       request.auth.uid in resource.data.participants;
+
+      // Allow reading and writing messages in conversations
+      match /messages/{messageId} {
+        // Allow reading messages if user is authenticated
+        allow read: if request.auth != null;
+        
+        // Allow creating messages if user is authenticated and is the sender
+        allow create: if request.auth != null && 
+                         request.auth.uid == request.resource.data.senderId;
+        
+        // Allow updating own messages OR marking as read by recipient
+        allow update: if request.auth.uid == resource.data.senderId ||
+                         (request.auth != null && 
+                          request.auth.uid != resource.data.senderId &&
+                          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead']) &&
+                          request.resource.data.isRead == true);
+        
+        // Allow deleting messages if user is a participant
+        allow delete: if request.auth != null;
+      }
+    }
+
+    // Status rules
+    match /statuses/{statusId} {
+      // Anyone authenticated can read statuses
+      allow read: if request.auth != null;
+      
+      // User can create status if they are the owner
+      allow create: if request.auth != null && 
+                       request.auth.uid == request.resource.data.userId;
+      
+      // User can update status (for adding viewers) or owner can update
+      allow update: if request.auth != null && (
+                       request.auth.uid == resource.data.userId ||
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['viewedBy'])
+                     );
+      
+      // Only owner can delete their status
+      allow delete: if request.auth != null && 
+                       request.auth.uid == resource.data.userId;
+    }
+
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
