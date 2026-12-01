@@ -25,10 +25,6 @@ A real-time, cross-platform chat application built with **Flutter** and **Fireba
 | :---: | :---: |
 | <img src="https://i.postimg.cc/hvcpmbmP/Screenshot-i-Phone-18-Pro-01-12-2026-at-4-41-16-PM.png" width="220" alt="Status upload"/> | <img src="https://i.postimg.cc/FRjT1nYd/Screenshot-i-Phone-18-Pro-01-12-2026-at-4-41-22-PM.png" width="220" alt="Avatar selector"/> |
 
-### 🎥 Demo
-
-[![Demo video](PASTE_POSTIMG_LINK_HERE)](PASTE_DEMO_VIDEO_LINK_HERE)
-
 ---
 
 ## ✨ Features
