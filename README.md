@@ -15,15 +15,15 @@ A real-time, cross-platform chat application built with **Flutter** and **Fireba
 
 | Splash | Login | Register |
 | :---: | :---: | :---: |
-| <img src="PASTE_POSTIMG_LINK_HERE" width="220" alt="Splash screen"/> | <img src="PASTE_POSTIMG_LINK_HERE" width="220" alt="Login screen"/> | <img src="PASTE_POSTIMG_LINK_HERE" width="220" alt="Register screen"/> |
+| <img src="https://i.postimg.cc/76mTBgcS/Screenshot-i-Phone-18-Pro-01-12-2026-at-4-50-46-PM.png" width="220" alt="Splash screen"/> | <img src="https://i.postimg.cc/76mTBgc3/Screenshot-i-Phone-18-Pro-01-12-2026-at-4-50-35-PM.png" width="220" alt="Login screen"/> | <img src="https://i.postimg.cc/xCtbsK7G/Screenshot-i-Phone-18-Pro-01-12-2026-at-4-51-55-PM.png" width="220" alt="Register screen"/> |
 
 | Home / Chats | Chat | Friends |
 | :---: | :---: | :---: |
-| <img src="PASTE_POSTIMG_LINK_HERE" width="220" alt="Home screen"/> | <img src="PASTE_POSTIMG_LINK_HERE" width="220" alt="Chat screen"/> | <img src="PASTE_POSTIMG_LINK_HERE" width="220" alt="Friends screen"/> |
+| <img src="https://i.postimg.cc/FRjT1nYs/Screenshot-i-Phone-18-Pro-01-12-2026-at-4-40-49-PM.png" width="220" alt="Home screen"/> | <img src="https://i.postimg.cc/ZRrw0DWY/Screenshot-i-Phone-18-Pro-01-12-2026-at-4-40-59-PM.png" width="220" alt="Chat screen"/> | <img src="https://i.postimg.cc/XJwsXDrJ/Screenshot-i-Phone-18-Pro-01-12-2026-at-4-41-04-PM.png" width="220" alt="Friends screen"/> |
 
-| Status Upload | Status Viewer | Avatar Selection |
-| :---: | :---: | :---: |
-| <img src="PASTE_POSTIMG_LINK_HERE" width="220" alt="Status upload"/> | <img src="PASTE_POSTIMG_LINK_HERE" width="220" alt="Status viewer"/> | <img src="PASTE_POSTIMG_LINK_HERE" width="220" alt="Avatar selector"/> |
+| Status Upload | Avatar Selection |
+| :---: | :---: |
+| <img src="https://i.postimg.cc/hvcpmbmP/Screenshot-i-Phone-18-Pro-01-12-2026-at-4-41-16-PM.png" width="220" alt="Status upload"/> | <img src="https://i.postimg.cc/FRjT1nYd/Screenshot-i-Phone-18-Pro-01-12-2026-at-4-41-22-PM.png" width="220" alt="Avatar selector"/> |
 
 ### 🎥 Demo
 
