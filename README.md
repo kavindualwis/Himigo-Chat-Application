@@ -132,17 +132,6 @@ flutter run
 
 ---
 
-## 👨‍💻 About Me
-
-Hi, I'm **YOUR NAME** – a Flutter developer passionate about building polished, production-quality mobile apps. I'm currently **open to new opportunities**.
-
-- 📧 Email: your.email@example.com
-- 💼 LinkedIn: [linkedin.com/in/your-profile](https://linkedin.com/in/your-profile)
-- 🐙 GitHub: [github.com/your-username](https://github.com/your-username)
-- 🌐 Portfolio: [your-portfolio.com](https://your-portfolio.com)
-
----
-
 ## 📄 License
 
 This project is licensed under the MIT License – see the `LICENSE` file for details.
